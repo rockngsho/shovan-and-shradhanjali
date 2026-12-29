@@ -113,16 +113,6 @@
       animation: gentleBounce 2.2s ease-in-out infinite;
     }
 
-    /* Music equalizer bars */
-    @keyframes barPulse {
-      0%, 100% { height: 4px; }
-      50% { height: 14px; }
-    }
-
-    .music-playing .eq-bar:nth-child(1) { animation: barPulse 0.9s ease-in-out infinite; }
-    .music-playing .eq-bar:nth-child(2) { animation: barPulse 1.2s ease-in-out 0.2s infinite; }
-    .music-playing .eq-bar:nth-child(3) { animation: barPulse 0.8s ease-in-out 0.4s infinite; }
-
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #FAF6F0; }
@@ -142,14 +132,21 @@
     id="musicToggle"
     type="button"
     aria-label="Toggle ambient music"
-    class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2.5 rounded-full bg-white/85 backdrop-blur-md border border-champagne/35 px-3.5 py-2 shadow-sm hover:shadow-md hover:border-champagne/70 transition-all duration-300 text-charcoal focus:outline-none focus:ring-2 focus:ring-champagne/40"
+    title="Sound Off"
+    class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 w-11 h-11 flex items-center justify-center rounded-full bg-white/85 backdrop-blur-md border border-champagne/40 shadow-sm hover:shadow-md hover:border-champagne transition-all duration-300 text-champagne-dark focus:outline-none focus:ring-2 focus:ring-champagne/40"
   >
-    <div id="eqBars" class="flex items-end gap-[2.5px] h-4 w-4 justify-center">
-      <span class="eq-bar w-[2.5px] h-[5px] bg-champagne rounded-full transition-all"></span>
-      <span class="eq-bar w-[2.5px] h-[8px] bg-champagne rounded-full transition-all"></span>
-      <span class="eq-bar w-[2.5px] h-[5px] bg-champagne rounded-full transition-all"></span>
-    </div>
-    <span id="musicLabel" class="text-[11px] uppercase tracking-[0.18em] font-medium text-charcoal-soft">Sound Off</span>
+    <!-- Muted Speaker Icon (Default) -->
+    <svg id="iconMuted" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <!-- Unmuted Speaker Icon (Hidden by default) -->
+    <svg id="iconUnmuted" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
   </button>
 
   <!-- ==================== TOAST MESSAGE BOX (No alert/confirm) ==================== -->
@@ -232,14 +229,25 @@
         <!-- Inner crisp ivory card -->
         <div class="royal-arch border border-champagne/25 bg-gradient-to-b from-white via-[#FFFDF9] to-[#FAF5EC] px-6 pt-12 pb-10 sm:px-10 sm:pt-16 sm:pb-12 text-center flex flex-col items-center">
 
-          <!-- Subtle Floral Crest / Emblem -->
+          <!-- Subtle Lord Ganesha Illustration -->
           <div class="mb-5 flex flex-col items-center">
-            <svg class="w-12 h-8 text-champagne mb-2" viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M40 6C45 16 45 25 40 34C35 25 35 16 40 6Z" stroke="currentColor" stroke-width="1.3"/>
-              <path d="M40 34C30 24 20 20 10 24C18 32 28 36 40 34Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M40 34C50 24 60 20 70 24C62 32 52 36 40 34Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M24 38C30 38 35 36 40 34C45 36 50 38 56 38" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-              <circle cx="40" cy="41" r="1.8" fill="currentColor"/>
+            <svg class="w-12 h-12 text-champagne mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Lord Ganesha illustration">
+              <!-- Crown / Mukut -->
+              <path d="M26 14 L32 6 L38 14" />
+              <path d="M23 18 Q32 13 41 18" />
+              <!-- Tilak -->
+              <path d="M32 19 L32 23" />
+              <circle cx="32" cy="25.5" r="0.9" fill="currentColor" stroke="none" />
+              <!-- Left & Right Ears -->
+              <path d="M24 23 C14 20 11 30 16 36 C19 39 23 36 24 33" />
+              <path d="M40 23 C50 20 53 30 48 36 C45 39 41 36 40 33" />
+              <!-- Head & Trunk -->
+              <path d="M24 21 C24 17 40 17 40 21 C41 28 38 33 34 36 C31 39 29 44 33 48 C36 51 41 49 41 45" />
+              <!-- Tusks -->
+              <path d="M27 36 L25 39" />
+              <path d="M37 36 L39 38.5" />
+              <!-- Base Flourish -->
+              <path d="M21 55 Q32 51 43 55" />
             </svg>
             <div class="w-14 h-14 rounded-full border border-champagne/50 bg-ivory/70 flex items-center justify-center shadow-inner">
               <span class="font-serif text-lg tracking-wider text-champagne-dark font-semibold">S &amp; S</span>
@@ -267,12 +275,12 @@
             <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne/60"></span>
           </div>
 
-          <!-- Wedding Dates -->
+          <!-- Wedding Date & City -->
           <p class="font-serif text-lg sm:text-xl tracking-[0.14em] text-charcoal font-medium">
-            29 &amp; 31 January 2027
+            29 January 2027
           </p>
           <p class="text-[11px] uppercase tracking-[0.22em] text-charcoal-soft mt-1.5">
-            Kataka &amp; Bhubaneswar, Odisha
+            Bhubaneswar, Odisha
           </p>
 
           <!-- Open Invitation CTA -->
@@ -322,7 +330,7 @@
           </div>
         </div>
         <p id="cd-status" class="font-serif italic text-sm text-charcoal-soft mt-4">
-          Until the Haldi ceremony begins on January 29, 2027 at 10:00 AM IST
+          Until the wedding ceremony begins on January 29, 2027 at 7:00 PM IST
         </p>
       </div>
     </section>
@@ -345,8 +353,9 @@
               </svg>
             </div>
 
-            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne-dark font-medium mb-3">
-              With the blessings of
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne-dark font-medium mb-3 leading-relaxed">
+              With the Blessings of<br />
+              our parents and elders
             </p>
 
             <!-- Hosts -->
@@ -640,8 +649,8 @@
     );
     revealElements.forEach((el) => revealObserver.observe(el));
 
-    // ---------- Live Countdown Timer (Jan 29, 2027 10:00 AM IST) ----------
-    const targetDate = new Date('2027-01-29T10:00:00+05:30').getTime();
+    // ---------- Live Countdown Timer (Jan 29, 2027 7:00 PM IST) ----------
+    const targetDate = new Date('2027-01-29T19:00:00+05:30').getTime();
 
     function updateCountdown() {
       const now = Date.now();
@@ -760,8 +769,8 @@
     let ambientSynth = null;
 
     const musicToggle = document.getElementById('musicToggle');
-    const musicLabel = document.getElementById('musicLabel');
-    const eqBars = document.getElementById('eqBars');
+    const iconMuted = document.getElementById('iconMuted');
+    const iconUnmuted = document.getElementById('iconUnmuted');
 
     musicToggle.addEventListener('click', async () => {
       try {
@@ -799,14 +808,16 @@
           ambientLoop.start(0);
           Tone.Transport.start();
           isPlaying = true;
-          musicLabel.textContent = 'Sound On';
-          eqBars.classList.add('music-playing');
+          iconMuted.classList.add('hidden');
+          iconUnmuted.classList.remove('hidden');
+          musicToggle.setAttribute('title', 'Sound On');
           showToast('Ambient music playing');
         } else {
           Tone.Transport.pause();
           isPlaying = false;
-          musicLabel.textContent = 'Sound Off';
-          eqBars.classList.remove('music-playing');
+          iconMuted.classList.remove('hidden');
+          iconUnmuted.classList.add('hidden');
+          musicToggle.setAttribute('title', 'Sound Off');
           showToast('Ambient music muted');
         }
       } catch (err) {
