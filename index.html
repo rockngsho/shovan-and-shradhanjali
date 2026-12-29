@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shovan &amp; Shradhanjali | Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tone.js for gentle ambient instrumental chime/pad (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            champagne: '#B89B5E',
+            'champagne-light': '#DFC896',
+            'champagne-dark': '#8F7540',
+            marigold: '#D49A3A',
+            charcoal: '#3B322C',
+            'charcoal-soft': '#63564D',
+            parchment: '#F3ECE1',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle paper-grain luxury background texture */
+    body {
+      background-color: #FAF6F0;
+      color: #3B322C;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(184, 155, 94, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(184, 155, 94, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.6) 0%, transparent 70%);
+      overflow-x: hidden;
+    }
+
+    /* Arch border styling reminiscent of luxury Indian e-invites */
+    .royal-arch {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
+    }
+
+    /* Shimmering champagne gold text accent */
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #8F7540 0%, #C7AB6C 45%, #8F7540 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll reveal animation classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating slow animation for subtle floral motifs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes floatSlowReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(6px) rotate(-1.5deg); }
+    }
+
+    .float-slow-reverse {
+      animation: floatSlowReverse 7s ease-in-out infinite;
+    }
+
+    /* Subtle pulse for scroll cue */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(6px); opacity: 0.45; }
+    }
+
+    .gentle-bounce {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Music equalizer bars */
+    @keyframes barPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .music-playing .eq-bar:nth-child(1) { animation: barPulse 0.9s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(2) { animation: barPulse 1.2s ease-in-out 0.2s infinite; }
+    .music-playing .eq-bar:nth-child(3) { animation: barPulse 0.8s ease-in-out 0.4s infinite; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF6F0; }
+    ::-webkit-scrollbar-thumb { background: #DFC896; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B89B5E; }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/25 selection:text-charcoal">
+
+  <!-- ==================== FLOATING AMBIENT MUSIC TOGGLE ==================== -->
+  <button
+    id="musicToggle"
+    type="button"
+    aria-label="Toggle ambient music"
+    class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2.5 rounded-full bg-white/85 backdrop-blur-md border border-champagne/35 px-3.5 py-2 shadow-sm hover:shadow-md hover:border-champagne/70 transition-all duration-300 text-charcoal focus:outline-none focus:ring-2 focus:ring-champagne/40"
+  >
+    <div id="eqBars" class="flex items-end gap-[2.5px] h-4 w-4 justify-center">
+      <span class="eq-bar w-[2.5px] h-[5px] bg-champagne rounded-full transition-all"></span>
+      <span class="eq-bar w-[2.5px] h-[8px] bg-champagne rounded-full transition-all"></span>
+      <span class="eq-bar w-[2.5px] h-[5px] bg-champagne rounded-full transition-all"></span>
+    </div>
+    <span id="musicLabel" class="text-[11px] uppercase tracking-[0.18em] font-medium text-charcoal-soft">Sound Off</span>
+  </button>
+
+  <!-- ==================== TOAST MESSAGE BOX (No alert/confirm) ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 rounded-full bg-charcoal text-ivory px-5 py-2.5 text-xs tracking-wider shadow-lg border border-champagne/30 whitespace-nowrap"
+  ></div>
+
+  <!-- ==================== PAGE 1: HERO / COVER ==================== -->
+  <header
+    id="hero"
+    class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-16 sm:px-6 overflow-hidden"
+  >
+    <!-- Delicate Corner Botanical SVG Accents -->
+    <svg
+      class="pointer-events-none absolute -top-6 -left-6 w-40 sm:w-56 md:w-64 text-champagne/35 float-slow"
+      viewBox="0 0 220 220"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M10 10C55 20 90 55 110 110" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M35 20C32 45 45 65 72 68C68 42 56 26 35 20Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M62 48C50 68 55 92 78 106C82 82 76 62 62 48Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M22 48C46 50 64 66 66 90C44 88 28 72 22 48Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M10 90C36 86 58 98 70 120C44 124 22 112 10 90Z" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="112" cy="112" r="3" fill="currentColor"/>
+      <circle cx="88" cy="36" r="2" fill="currentColor" opacity="0.7"/>
+      <circle cx="42" cy="128" r="2" fill="currentColor" opacity="0.7"/>
+      <path d="M88 18C98 34 114 42 135 42C122 25 106 16 88 18Z" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <svg
+      class="pointer-events-none absolute -bottom-6 -right-6 w-40 sm:w-56 md:w-64 text-champagne/35 rotate-180 float-slow-reverse"
+      viewBox="0 0 220 220"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M10 10C55 20 90 55 110 110" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M35 20C32 45 45 65 72 68C68 42 56 26 35 20Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M62 48C50 68 55 92 78 106C82 82 76 62 62 48Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M22 48C46 50 64 66 66 90C44 88 28 72 22 48Z" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M10 90C36 86 58 98 70 120C44 124 22 112 10 90Z" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="112" cy="112" r="3" fill="currentColor"/>
+      <circle cx="88" cy="36" r="2" fill="currentColor" opacity="0.7"/>
+      <circle cx="42" cy="128" r="2" fill="currentColor" opacity="0.7"/>
+      <path d="M88 18C98 34 114 42 135 42C122 25 106 16 88 18Z" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <!-- Soft Subtle Mandala Backdrop -->
+    <svg
+      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] text-champagne/[0.06]"
+      viewBox="0 0 400 400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="1"/>
+      <circle cx="200" cy="200" r="155" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="200" cy="200" r="120" stroke="currentColor" stroke-width="1"/>
+      <g stroke="currentColor" stroke-width="0.9">
+        <path d="M200 15C225 65 225 110 200 155C175 110 175 65 200 15Z"/>
+        <path d="M200 385C225 335 225 290 200 245C175 290 175 335 200 385Z"/>
+        <path d="M15 200C65 175 110 175 155 200C110 225 65 225 15 200Z"/>
+        <path d="M385 200C335 175 290 175 245 200C290 225 335 225 385 200Z"/>
+        <path d="M69 69C122 86 154 118 171 171C118 154 86 122 69 69Z"/>
+        <path d="M331 331C278 314 246 282 229 229C282 246 314 278 331 331Z"/>
+        <path d="M331 69C314 122 282 154 229 171C246 118 278 86 331 69Z"/>
+        <path d="M69 331C86 278 118 246 171 229C154 282 122 314 69 331Z"/>
+      </g>
+    </svg>
+
+    <!-- Main Royal Arch Cover Card -->
+    <div class="relative z-10 w-full max-w-md sm:max-w-lg mx-auto reveal visible">
+      <!-- Outer decorative hairline border -->
+      <div class="royal-arch p-2 sm:p-3 border border-champagne/40 bg-white/45 backdrop-blur-sm shadow-[0_20px_60px_-20px_rgba(143,117,64,0.22)]">
+        <!-- Inner crisp ivory card -->
+        <div class="royal-arch border border-champagne/25 bg-gradient-to-b from-white via-[#FFFDF9] to-[#FAF5EC] px-6 pt-12 pb-10 sm:px-10 sm:pt-16 sm:pb-12 text-center flex flex-col items-center">
+
+          <!-- Subtle Floral Crest / Emblem -->
+          <div class="mb-5 flex flex-col items-center">
+            <svg class="w-12 h-8 text-champagne mb-2" viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M40 6C45 16 45 25 40 34C35 25 35 16 40 6Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M40 34C30 24 20 20 10 24C18 32 28 36 40 34Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M40 34C50 24 60 20 70 24C62 32 52 36 40 34Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M24 38C30 38 35 36 40 34C45 36 50 38 56 38" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+              <circle cx="40" cy="41" r="1.8" fill="currentColor"/>
+            </svg>
+            <div class="w-14 h-14 rounded-full border border-champagne/50 bg-ivory/70 flex items-center justify-center shadow-inner">
+              <span class="font-serif text-lg tracking-wider text-champagne-dark font-semibold">S &amp; S</span>
+            </div>
+          </div>
+
+          <!-- Subtitle -->
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-champagne-dark font-medium mb-4">
+            We're Getting Married
+          </p>
+
+          <!-- Couple Names -->
+          <h1 class="font-script text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.08] gold-text-gradient py-1 px-2">
+            Shovan
+          </h1>
+          <span class="font-serif italic text-xl sm:text-2xl text-champagne my-0.5">&amp;</span>
+          <h1 class="font-script text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.08] gold-text-gradient py-1 px-2">
+            Shradhanjali
+          </h1>
+
+          <!-- Delicate Divider -->
+          <div class="flex items-center justify-center gap-3 w-full max-w-[200px] my-6">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-champagne/60"></span>
+            <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-champagne/60"></span>
+          </div>
+
+          <!-- Wedding Dates -->
+          <p class="font-serif text-lg sm:text-xl tracking-[0.14em] text-charcoal font-medium">
+            29 &amp; 31 January 2027
+          </p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-charcoal-soft mt-1.5">
+            Kataka &amp; Bhubaneswar, Odisha
+          </p>
+
+          <!-- Open Invitation CTA -->
+          <a
+            href="#families"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-champagne text-white px-7 py-3 text-xs uppercase tracking-[0.22em] font-medium shadow-md shadow-champagne/25 hover:bg-champagne-dark hover:shadow-lg transition-all duration-300"
+          >
+            Open Invitation
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <div class="mt-6 flex flex-col items-center gap-1 gentle-bounce">
+        <span class="text-[10px] uppercase tracking-[0.26em] text-champagne-dark/80">Scroll</span>
+        <div class="w-px h-7 bg-gradient-to-b from-champagne to-transparent"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== COUNTDOWN TIMER BAR ==================== -->
+    <section class="relative z-10 px-4 py-8 sm:py-12">
+      <div class="max-w-2xl mx-auto rounded-3xl bg-white/80 backdrop-blur-sm border border-champagne/30 shadow-[0_12px_40px_-15px_rgba(143,117,64,0.16)] px-5 py-7 sm:px-8 sm:py-8 text-center reveal">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-champagne-dark font-medium mb-5">
+          Counting Down to the Celebration
+        </p>
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-md mx-auto">
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Days</div>
+          </div>
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Mins</div>
+          </div>
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Secs</div>
+          </div>
+        </div>
+        <p id="cd-status" class="font-serif italic text-sm text-charcoal-soft mt-4">
+          Until the Haldi ceremony begins on January 29, 2027 at 10:00 AM IST
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: THE FAMILIES & BLESSING ==================== -->
+    <section id="families" class="relative px-4 py-14 sm:py-24">
+      <div class="max-w-2xl mx-auto reveal">
+        <div class="relative rounded-3xl border border-champagne/35 bg-white/85 backdrop-blur-sm p-2 sm:p-3 shadow-[0_18px_50px_-20px_rgba(143,117,64,0.18)]">
+          <div class="rounded-[1.25rem] border border-champagne/20 bg-gradient-to-b from-[#FFFDF9] to-ivory/70 px-6 py-12 sm:px-12 sm:py-16 text-center">
+
+            <!-- Traditional Subtle Motif -->
+            <div class="flex justify-center mb-4">
+              <svg class="w-10 h-10 text-champagne" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M32 8C36 16 36 24 32 32C28 24 28 16 32 8Z" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M32 32C24 28 16 28 8 32C16 36 24 36 32 32Z" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M32 32C40 28 48 28 56 32C48 36 40 36 32 32Z" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M32 32C36 40 36 48 32 56C28 48 28 40 32 32Z" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="32" cy="32" r="4" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="32" cy="32" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <p class="text-[11px] uppercase tracking-[0.28em] text-champagne-dark font-medium mb-3">
+              With the blessings of
+            </p>
+
+            <!-- Hosts -->
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">
+              Smt. Kunjalata Behera &amp; Shri. Jayaram Behera
+            </h2>
+
+            <!-- Divider -->
+            <div class="flex items-center justify-center gap-3 w-full max-w-[160px] mx-auto my-6">
+              <span class="h-px flex-1 bg-champagne/40"></span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+              <span class="h-px flex-1 bg-champagne/40"></span>
+            </div>
+
+            <!-- Invitation Copy -->
+            <p class="font-serif italic text-lg sm:text-xl text-charcoal-soft max-w-md mx-auto leading-relaxed">
+              Solicit your gracious presence on the auspicious occasion of the wedding ceremony of their beloved son
+            </p>
+
+            <!-- Couple & Parentage -->
+            <div class="mt-10 space-y-6">
+              <div>
+                <h3 class="font-script text-4xl sm:text-5xl gold-text-gradient py-0.5">Shovan</h3>
+                <p class="font-serif text-base sm:text-lg text-charcoal-soft mt-1">
+                  (S/o Smt. Kunjalata Behera &amp; Shri. Jayaram Behera)
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-4 max-w-[180px] mx-auto">
+                <span class="h-px flex-1 bg-champagne/35"></span>
+                <span class="font-serif italic text-2xl text-champagne">&amp;</span>
+                <span class="h-px flex-1 bg-champagne/35"></span>
+              </div>
+
+              <div>
+                <h3 class="font-script text-4xl sm:text-5xl gold-text-gradient py-0.5">Shradhanjali</h3>
+                <p class="font-serif text-base sm:text-lg text-charcoal-soft mt-1">
+                  (D/o Smt. Prativa Manjari Das &amp; Shri. Durga Charan Das)
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: HALDI CEREMONY ==================== -->
+    <section id="haldi" class="relative px-4 py-12 sm:py-20">
+      <div class="max-w-lg mx-auto reveal">
+        <div class="royal-arch p-2 sm:p-3 border border-marigold/40 bg-gradient-to-b from-[#FFFBF2] to-white shadow-[0_20px_55px_-20px_rgba(212,154,58,0.22)]">
+          <div class="royal-arch border border-marigold/25 bg-white/90 px-6 pt-12 pb-10 sm:px-10 sm:pt-14 sm:pb-12 text-center flex flex-col items-center">
+
+            <!-- Warm Marigold Floral Accent -->
+            <div class="w-14 h-14 rounded-full bg-marigold/10 border border-marigold/35 flex items-center justify-center mb-5">
+              <svg class="w-7 h-7 text-marigold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </div>
+
+            <p class="text-[11px] uppercase tracking-[0.28em] text-marigold font-semibold mb-2">
+              The Celebration Begins
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.18em] text-charcoal font-semibold">
+              HALDI
+            </h2>
+
+            <div class="w-16 h-px bg-marigold/50 my-5"></div>
+
+            <p class="font-serif text-lg sm:text-xl font-medium text-charcoal">
+              January 29, 2027 &nbsp;|&nbsp; 10:00 AM
+            </p>
+
+            <div class="mt-5 max-w-xs mx-auto">
+              <p class="text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-semibold mb-1.5">
+                Venue
+              </p>
+              <p class="font-serif text-base sm:text-lg text-charcoal-soft leading-relaxed">
+                J Behera Home, Fakirpada, Behind Subas Institute of Technology, Kataka, Odisha.
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=J+Behera+Home,+Fakirpada,+Behind+Subas+Institute+of+Technology,+Cuttack,+Odisha"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-champagne bg-white text-champagne-dark px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-champagne hover:text-white transition-all duration-300"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                Get Directions
+              </a>
+              <button
+                type="button"
+                onclick="downloadICS('haldi')"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-ivory border border-champagne/30 text-charcoal-soft px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium hover:border-champagne hover:text-charcoal transition-all duration-300"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                Add to Calendar
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: WEDDING & RECEPTION ==================== -->
+    <section id="events" class="relative px-4 py-12 sm:py-20">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne-dark font-medium mb-2">
+            Join Us In Celebrating
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-charcoal font-semibold">
+            Wedding Events
+          </h2>
+          <div class="flex items-center justify-center gap-3 w-full max-w-[160px] mx-auto mt-4">
+            <span class="h-px flex-1 bg-champagne/40"></span>
+            <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+            <span class="h-px flex-1 bg-champagne/40"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+
+          <!-- Card 1: WEDDING -->
+          <article class="reveal rounded-3xl p-2 border border-champagne/35 bg-white/85 shadow-[0_18px_50px_-20px_rgba(143,117,64,0.18)] flex flex-col">
+            <div class="rounded-[1.25rem] border border-champagne/20 bg-gradient-to-b from-[#FFFDF9] to-ivory/60 px-6 py-10 sm:px-8 sm:py-12 text-center flex-1 flex flex-col items-center">
+              <div class="w-14 h-14 rounded-full bg-champagne/10 border border-champagne/35 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+
+              <h3 class="font-serif text-3xl tracking-[0.16em] text-charcoal font-semibold">
+                WEDDING
+              </h3>
+
+              <div class="w-14 h-px bg-champagne/50 my-5"></div>
+
+              <p class="font-serif text-lg sm:text-xl font-medium text-charcoal">
+                January 29, 2027 &nbsp;|&nbsp; 07:00 PM onwards
+              </p>
+
+              <div class="mt-5 max-w-xs mx-auto flex-1">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-semibold mb-1.5">
+                  Venue
+                </p>
+                <p class="font-serif text-base sm:text-lg text-charcoal-soft leading-relaxed">
+                  Dolphin Garden, Patia, Bhubaneswar, Odisha.
+                </p>
+              </div>
+
+              <div class="mt-8 flex flex-col gap-2.5 w-full max-w-xs">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Dolphin+Garden,+Patia,+Bhubaneswar,+Odisha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-champagne text-white px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium shadow-sm hover:bg-champagne-dark transition-all duration-300"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  Get Directions
+                </a>
+                <button
+                  type="button"
+                  onclick="downloadICS('wedding')"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-ivory border border-champagne/30 text-charcoal-soft px-5 py-2 text-xs uppercase tracking-[0.16em] font-medium hover:border-champagne hover:text-charcoal transition-all duration-300"
+                >
+                  Add to Calendar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: RECEPTION -->
+          <article class="reveal rounded-3xl p-2 border border-champagne/35 bg-white/85 shadow-[0_18px_50px_-20px_rgba(143,117,64,0.18)] flex flex-col" style="transition-delay: 120ms;">
+            <div class="rounded-[1.25rem] border border-champagne/20 bg-gradient-to-b from-[#FFFDF9] to-ivory/60 px-6 py-10 sm:px-8 sm:py-12 text-center flex-1 flex flex-col items-center">
+              <div class="w-14 h-14 rounded-full bg-champagne/10 border border-champagne/35 flex items-center justify-center mb-5">
+                <svg class="w-7 h-7 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 22h8"/>
+                  <path d="M12 11v11"/>
+                  <path d="M17 3l-5 8-5-8h10z"/>
+                  <path d="M19 4l1-1"/>
+                  <path d="M5 4L4 3"/>
+                </svg>
+              </div>
+
+              <h3 class="font-serif text-3xl tracking-[0.16em] text-charcoal font-semibold">
+                RECEPTION
+              </h3>
+
+              <div class="w-14 h-px bg-champagne/50 my-5"></div>
+
+              <p class="font-serif text-lg sm:text-xl font-medium text-charcoal">
+                January 31, 2027 &nbsp;|&nbsp; 07:00 PM onwards
+              </p>
+
+              <div class="mt-5 max-w-xs mx-auto flex-1">
+                <p class="text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-semibold mb-1.5">
+                  Venue
+                </p>
+                <p class="font-serif text-base sm:text-lg text-charcoal-soft leading-relaxed">
+                  Windsor Place, Sector 6, CDA, Kataka, Odisha.
+                </p>
+              </div>
+
+              <div class="mt-8 flex flex-col gap-2.5 w-full max-w-xs">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Windsor+Place,+Sector+6,+CDA,+Cuttack,+Odisha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-champagne text-white px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium shadow-sm hover:bg-champagne-dark transition-all duration-300"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  Get Directions
+                </a>
+                <button
+                  type="button"
+                  onclick="downloadICS('reception')"
+                  class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-ivory border border-champagne/30 text-charcoal-soft px-5 py-2 text-xs uppercase tracking-[0.16em] font-medium hover:border-champagne hover:text-charcoal transition-all duration-300"
+                >
+                  Add to Calendar
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative mt-8 px-4 pt-12 pb-16 text-center border-t border-champagne/25 bg-white/50">
+    <div class="max-w-xl mx-auto reveal">
+      <div class="flex items-center justify-center gap-3 w-full max-w-[140px] mx-auto mb-6">
+        <span class="h-px flex-1 bg-champagne/40"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+        <span class="h-px flex-1 bg-champagne/40"></span>
+      </div>
+      <p class="font-serif italic text-xl sm:text-2xl text-charcoal-soft">
+        We look forward to celebrating with you
+      </p>
+      <p class="font-script text-4xl sm:text-5xl gold-text-gradient mt-2">
+        Shovan &amp; Shradhanjali
+      </p>
+      <p class="text-[11px] uppercase tracking-[0.24em] text-champagne-dark mt-6">
+        29 &amp; 31 January 2027 &bull; Odisha
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    // ---------- Scroll-triggered Fade-In-Up Reveal ----------
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // ---------- Live Countdown Timer (Jan 29, 2027 10:00 AM IST) ----------
+    const targetDate = new Date('2027-01-29T10:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      const statusEl = document.getElementById('cd-status');
+
+      if (distance <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        statusEl.textContent = 'The wedding celebrations have begun!';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---------- Toast Notification Helper ----------
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // ---------- Add to Calendar (.ics download) ----------
+    const weddingEvents = {
+      haldi: {
+        filename: 'Shovan-Shradhanjali-Haldi.ics',
+        title: 'Haldi Ceremony - Shovan & Shradhanjali',
+        start: '20270129T043000Z', // 10:00 AM IST in UTC
+        end: '20270129T073000Z',   // 01:00 PM IST in UTC
+        location: 'J Behera Home, Fakirpada, Behind Subas Institute of Technology, Kataka, Odisha.',
+        description: 'Join us for the auspicious Haldi ceremony of Shovan & Shradhanjali.',
+      },
+      wedding: {
+        filename: 'Shovan-Shradhanjali-Wedding.ics',
+        title: 'Wedding Ceremony - Shovan & Shradhanjali',
+        start: '20270129T133000Z', // 07:00 PM IST in UTC
+        end: '20270129T173000Z',   // 11:00 PM IST in UTC
+        location: 'Dolphin Garden, Patia, Bhubaneswar, Odisha.',
+        description: 'With the blessings of Smt. Kunjalata Behera & Shri. Jayaram Behera, join us for the wedding of Shovan & Shradhanjali.',
+      },
+      reception: {
+        filename: 'Shovan-Shradhanjali-Reception.ics',
+        title: 'Reception - Shovan & Shradhanjali',
+        start: '20270131T133000Z', // 07:00 PM IST in UTC
+        end: '20270131T173000Z',   // 11:00 PM IST in UTC
+        location: 'Windsor Place, Sector 6, CDA, Kataka, Odisha.',
+        description: 'Celebrate the Wedding Reception of Shovan & Shradhanjali.',
+      },
+    };
+
+    function downloadICS(eventKey) {
+      const ev = weddingEvents[eventKey];
+      if (!ev) return;
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Shovan & Shradhanjali Wedding//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${eventKey}-2027@shovanshradhanjali.invite`,
+        `DTSTAMP:20270101T000000Z`,
+        `DTSTART:${ev.start}`,
+        `DTEND:${ev.end}`,
+        `SUMMARY:${ev.title}`,
+        `LOCATION:${ev.location}`,
+        `DESCRIPTION:${ev.description}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', ev.filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Calendar invite downloaded');
+    }
+
+    // ---------- Ambient Instrumental Toggle (Tone.js, muted by default) ----------
+    let isPlaying = false;
+    let ambientLoop = null;
+    let ambientSynth = null;
+
+    const musicToggle = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+    const eqBars = document.getElementById('eqBars');
+
+    musicToggle.addEventListener('click', async () => {
+      try {
+        if (typeof Tone === 'undefined') {
+          showToast('Audio unavailable in this browser');
+          return;
+        }
+
+        if (!isPlaying) {
+          await Tone.start();
+
+          if (!ambientSynth) {
+            const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.65 }).toDestination();
+            ambientSynth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'sine' },
+              envelope: { attack: 1.4, decay: 0.8, sustain: 0.6, release: 2.8 },
+              volume: -20,
+            }).connect(reverb);
+
+            // Soft Indian-inspired pentatonic chords (Bhoopali-like warmth)
+            const chords = [
+              ['C4', 'E4', 'G4'],
+              ['D4', 'G4', 'A4'],
+              ['E4', 'G4', 'C5'],
+              ['A3', 'D4', 'E4'],
+            ];
+            let chordIndex = 0;
+
+            ambientLoop = new Tone.Loop((time) => {
+              ambientSynth.triggerAttackRelease(chords[chordIndex], '2n', time);
+              chordIndex = (chordIndex + 1) % chords.length;
+            }, '1m');
+          }
+
+          ambientLoop.start(0);
+          Tone.Transport.start();
+          isPlaying = true;
+          musicLabel.textContent = 'Sound On';
+          eqBars.classList.add('music-playing');
+          showToast('Ambient music playing');
+        } else {
+          Tone.Transport.pause();
+          isPlaying = false;
+          musicLabel.textContent = 'Sound Off';
+          eqBars.classList.remove('music-playing');
+          showToast('Ambient music muted');
+        }
+      } catch (err) {
+        console.error('Audio toggle error:', err);
+        showToast('Could not start audio');
+      }
+    });
+  </script>
+</body>
+</html>
