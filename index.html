@@ -303,36 +303,6 @@
   </header>
 
   <main>
-    <!-- ==================== COUNTDOWN TIMER BAR ==================== -->
-    <section class="relative z-10 px-4 py-8 sm:py-12">
-      <div class="max-w-2xl mx-auto rounded-3xl bg-white/80 backdrop-blur-sm border border-champagne/30 shadow-[0_12px_40px_-15px_rgba(143,117,64,0.16)] px-5 py-7 sm:px-8 sm:py-8 text-center reveal">
-        <p class="text-[11px] uppercase tracking-[0.26em] text-champagne-dark font-medium mb-5">
-          Counting Down to the Celebration
-        </p>
-        <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-md mx-auto">
-          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
-            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
-            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Days</div>
-          </div>
-          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
-            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
-            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Hours</div>
-          </div>
-          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
-            <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
-            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Mins</div>
-          </div>
-          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
-            <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
-            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Secs</div>
-          </div>
-        </div>
-        <p id="cd-status" class="font-serif italic text-sm text-charcoal-soft mt-4">
-          Until the wedding ceremony begins on January 29, 2027 at 7:00 PM IST
-        </p>
-      </div>
-    </section>
-
     <!-- ==================== PAGE 2: THE FAMILIES & BLESSING ==================== -->
     <section id="families" class="relative px-4 py-14 sm:py-24">
       <div class="max-w-2xl mx-auto reveal">
@@ -401,7 +371,122 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 3: HALDI CEREMONY ==================== -->
+    <!-- ==================== PAGE 3: SCRATCH TO REVEAL JANUARY 2027 CALENDAR ==================== -->
+    <section id="save-the-date" class="relative px-4 py-12 sm:py-20">
+      <div class="max-w-lg mx-auto reveal">
+        <div class="text-center mb-8">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne-dark font-medium mb-2">
+            Save The Dates
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-charcoal font-semibold">
+            January 2027
+          </h2>
+          <p class="font-serif italic text-base text-charcoal-soft mt-2">
+            Scratch the gold card below to reveal our wedding dates
+          </p>
+          <div class="flex items-center justify-center gap-3 w-full max-w-[140px] mx-auto mt-4">
+            <span class="h-px flex-1 bg-champagne/40"></span>
+            <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+            <span class="h-px flex-1 bg-champagne/40"></span>
+          </div>
+        </div>
+
+        <!-- Outer Card Frame -->
+        <div class="rounded-3xl p-2 border border-champagne/35 bg-white/85 shadow-[0_18px_50px_-20px_rgba(143,117,64,0.18)]">
+          <div class="relative rounded-[1.25rem] border border-champagne/20 bg-gradient-to-b from-[#FFFDF9] to-ivory/80 overflow-hidden select-none">
+
+            <!-- UNDERNEATH: January 2027 Calendar -->
+            <div class="px-5 py-8 sm:px-8 sm:py-10 text-center">
+              <p class="font-serif text-xl sm:text-2xl tracking-[0.18em] text-charcoal font-semibold uppercase mb-5">
+                January 2027
+              </p>
+
+              <!-- Weekday Headers -->
+              <div class="grid grid-cols-7 gap-1 sm:gap-2 mb-3 text-[10px] sm:text-xs uppercase tracking-[0.12em] text-champagne-dark font-semibold">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+              </div>
+
+              <!-- Days Grid (Jan 1, 2027 is Friday = 5 empty cells) -->
+              <div class="grid grid-cols-7 gap-y-2.5 gap-x-1 sm:gap-x-2 font-serif text-base sm:text-lg text-charcoal items-center justify-items-center">
+                <div></div><div></div><div></div><div></div><div></div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">1</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">2</div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">3</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">4</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">5</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">6</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">7</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">8</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">9</div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">10</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">11</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">12</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">13</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">14</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">15</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">16</div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">17</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">18</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">19</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">20</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">21</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">22</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">23</div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">24</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">25</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">26</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">27</div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">28</div>
+
+                <!-- Highlighted: Jan 29 (Haldi & Wedding) -->
+                <div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-champagne text-white font-semibold flex items-center justify-center shadow-md shadow-champagne/40 ring-2 ring-champagne/30 ring-offset-2 ring-offset-[#FFFDF9]">
+                  29
+                </div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">30</div>
+
+                <!-- Highlighted: Jan 31 (Reception) -->
+                <div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-champagne bg-champagne/15 text-champagne-dark font-semibold flex items-center justify-center shadow-sm">
+                  31
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="mt-6 pt-5 border-t border-champagne/20 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-charcoal-soft">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-champagne inline-block"></span>
+                  <span>29 Jan &bull; Haldi &amp; Wedding</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full border-2 border-champagne bg-champagne/20 inline-block"></span>
+                  <span>31 Jan &bull; Reception</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOP LAYER: Gold Foil Scratch Canvas -->
+            <canvas
+              id="scratchCanvas"
+              class="absolute inset-0 w-full h-full cursor-pointer touch-none transition-opacity duration-700"
+              aria-label="Scratch to reveal January 2027 wedding calendar"
+            ></canvas>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: HALDI CEREMONY ==================== -->
     <section id="haldi" class="relative px-4 py-12 sm:py-20">
       <div class="max-w-lg mx-auto reveal">
         <div class="royal-arch p-2 sm:p-3 border border-marigold/40 bg-gradient-to-b from-[#FFFBF2] to-white shadow-[0_20px_55px_-20px_rgba(212,154,58,0.22)]">
@@ -478,7 +563,7 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 4: WEDDING & RECEPTION ==================== -->
+    <!-- ==================== PAGE 5: WEDDING & RECEPTION ==================== -->
     <section id="events" class="relative px-4 py-12 sm:py-20">
       <div class="max-w-4xl mx-auto">
         <div class="text-center mb-12 reveal">
@@ -554,11 +639,10 @@
             <div class="rounded-[1.25rem] border border-champagne/20 bg-gradient-to-b from-[#FFFDF9] to-ivory/60 px-6 py-10 sm:px-8 sm:py-12 text-center flex-1 flex flex-col items-center">
               <div class="w-14 h-14 rounded-full bg-champagne/10 border border-champagne/35 flex items-center justify-center mb-5">
                 <svg class="w-7 h-7 text-champagne-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M8 22h8"/>
-                  <path d="M12 11v11"/>
-                  <path d="M17 3l-5 8-5-8h10z"/>
-                  <path d="M19 4l1-1"/>
-                  <path d="M5 4L4 3"/>
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                  <path d="M19 3v4"/>
+                  <path d="M21 5h-4"/>
+                  <circle cx="15.5" cy="9.5" r="0.6" fill="currentColor" stroke="none"/>
                 </svg>
               </div>
 
@@ -606,6 +690,36 @@
           </article>
 
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== COUNTDOWN TIMER BAR (SECOND LAST) ==================== -->
+    <section class="relative z-10 px-4 py-12 sm:py-16">
+      <div class="max-w-2xl mx-auto rounded-3xl bg-white/80 backdrop-blur-sm border border-champagne/30 shadow-[0_12px_40px_-15px_rgba(143,117,64,0.16)] px-5 py-7 sm:px-8 sm:py-8 text-center reveal">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-champagne-dark font-medium mb-5">
+          Counting Down to the Celebration
+        </p>
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-md mx-auto">
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Days</div>
+          </div>
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Mins</div>
+          </div>
+          <div class="rounded-2xl bg-ivory/90 border border-champagne/20 py-3 sm:py-4">
+            <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal leading-none">--</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-charcoal-soft mt-1.5">Secs</div>
+          </div>
+        </div>
+        <p id="cd-status" class="font-serif italic text-sm text-charcoal-soft mt-4">
+          Until the wedding ceremony begins on January 29, 2027 at 7:00 PM IST
+        </p>
       </div>
     </section>
   </main>
@@ -793,6 +907,115 @@
         showToast('Could not play audio');
       }
     });
+
+    // ---------- Scratch-to-Reveal Calendar Canvas ----------
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    if (scratchCanvas) {
+      const ctx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+      let isDrawing = false;
+      let isRevealed = false;
+      let lastPoint = null;
+
+      function initScratchCard() {
+        const rect = scratchCanvas.parentElement.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        scratchCanvas.width = rect.width;
+        scratchCanvas.height = rect.height;
+
+        // Champagne gold gradient foil
+        const grad = ctx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+        grad.addColorStop(0, '#DFC896');
+        grad.addColorStop(0.5, '#C4A563');
+        grad.addColorStop(1, '#A98A49');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+        // Subtle decorative inner border on foil
+        ctx.strokeStyle = 'rgba(255, 253, 249, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(14, 14, scratchCanvas.width - 28, scratchCanvas.height - 28);
+
+        // Prompt text on foil
+        ctx.fillStyle = '#FFFDF9';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('Scratch Here', scratchCanvas.width / 2, scratchCanvas.height / 2 - 12);
+
+        ctx.font = '500 11px "Montserrat", sans-serif';
+        ctx.fillText('TO REVEAL THE DATES', scratchCanvas.width / 2, scratchCanvas.height / 2 + 18);
+      }
+
+      function getPos(e) {
+        const rect = scratchCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (scratchCanvas.width / rect.width),
+          y: (clientY - rect.top) * (scratchCanvas.height / rect.height),
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || isRevealed) return;
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 44;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.beginPath();
+        if (lastPoint) {
+          ctx.moveTo(lastPoint.x, lastPoint.y);
+          ctx.lineTo(pos.x, pos.y);
+        } else {
+          ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        }
+        ctx.stroke();
+        ctx.fill();
+        lastPoint = pos;
+      }
+
+      function checkRevealProgress() {
+        if (isRevealed) return;
+        const data = ctx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < data.length; i += 64) {
+          total++;
+          if (data[i] < 128) cleared++;
+        }
+        if (cleared / total > 0.4) {
+          isRevealed = true;
+          scratchCanvas.style.opacity = '0';
+          scratchCanvas.style.pointerEvents = 'none';
+          setTimeout(() => scratchCanvas.remove(), 750);
+        }
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        lastPoint = getPos(e);
+        scratch(e);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (isDrawing) {
+          e.preventDefault();
+          scratch(e);
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        if (isDrawing) {
+          isDrawing = false;
+          lastPoint = null;
+          checkRevealProgress();
+        }
+      });
+
+      // Initialize once fonts and layout are ready
+      window.addEventListener('load', initScratchCard);
+    }
   </script>
 </body>
 </html>
