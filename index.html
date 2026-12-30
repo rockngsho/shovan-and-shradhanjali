@@ -532,10 +532,10 @@
             <!-- Action Buttons -->
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=J+Behera+Home,+Fakirpada,+Behind+Subas+Institute+of+Technology,+Cuttack,+Odisha"
+                href="https://maps.app.goo.gl/n8VwgP1wyarSCEp27"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-champagne bg-white text-champagne-dark px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-champagne hover:text-white transition-all duration-300"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-champagne text-white px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium shadow-sm hover:bg-champagne-dark transition-all duration-300"
               >
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
@@ -612,7 +612,7 @@
 
               <div class="mt-8 flex flex-col gap-2.5 w-full max-w-xs">
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Dolphin+Garden,+Patia,+Bhubaneswar,+Odisha"
+                  href="https://maps.app.goo.gl/QqRPbqjbHtaTXEKJ9"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-champagne text-white px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium shadow-sm hover:bg-champagne-dark transition-all duration-300"
@@ -667,7 +667,7 @@
 
               <div class="mt-8 flex flex-col gap-2.5 w-full max-w-xs">
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Windsor+Place,+Sector+6,+CDA,+Cuttack,+Odisha"
+                  href="https://maps.app.goo.gl/yA2NozgMUxU4xp5K9"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-champagne text-white px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium shadow-sm hover:bg-champagne-dark transition-all duration-300"
@@ -875,31 +875,71 @@
       showToast('Calendar invite downloaded');
     }
 
-    // ---------- Background Music Toggle (Local MP3) ----------
+    // ---------- Background Music Toggle (Auto-start on load or first tap) ----------
     const bgAudio = new Audio('aaj_sajeya.mp3');
     bgAudio.loop = true;
-    bgAudio.volume = 0.6; // 60% volume so it stays soft and pleasant
-    
+    bgAudio.volume = 0.6;
+
     let isPlaying = false;
     const musicToggle = document.getElementById('musicToggle');
     const iconMuted = document.getElementById('iconMuted');
     const iconUnmuted = document.getElementById('iconUnmuted');
-    
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        iconMuted.classList.add('hidden');
+        iconUnmuted.classList.remove('hidden');
+        musicToggle.setAttribute('title', 'Sound On');
+      } else {
+        iconMuted.classList.remove('hidden');
+        iconUnmuted.classList.add('hidden');
+        musicToggle.setAttribute('title', 'Sound Off');
+      }
+    }
+
+    async function startAudioOnInteraction(e) {
+      // Ignore if the guest specifically clicked the toggle button (handled below)
+      if (musicToggle.contains(e.target)) return;
+      if (isPlaying) return;
+      try {
+        await bgAudio.play();
+        setPlayingUI(true);
+        removeInteractionListeners();
+      } catch (err) {
+        // Still blocked; keep waiting for next valid interaction
+      }
+    }
+
+    function removeInteractionListeners() {
+      document.removeEventListener('click', startAudioOnInteraction);
+      document.removeEventListener('touchstart', startAudioOnInteraction);
+    }
+
+    // 1. Try playing immediately when the page loads
+    window.addEventListener('load', async () => {
+      try {
+        await bgAudio.play();
+        setPlayingUI(true);
+      } catch (err) {
+        // 2. If blocked by browser autoplay rules, start on first tap/click anywhere
+        document.addEventListener('click', startAudioOnInteraction, { passive: true });
+        document.addEventListener('touchstart', startAudioOnInteraction, { passive: true });
+      }
+    });
+
+    // Manual toggle button
     musicToggle.addEventListener('click', async () => {
       try {
         if (!isPlaying) {
           await bgAudio.play();
-          isPlaying = true;
-          iconMuted.classList.add('hidden');
-          iconUnmuted.classList.remove('hidden');
-          musicToggle.setAttribute('title', 'Sound On');
+          setPlayingUI(true);
+          removeInteractionListeners();
           showToast('Music playing');
         } else {
           bgAudio.pause();
-          isPlaying = false;
-          iconMuted.classList.remove('hidden');
-          iconUnmuted.classList.add('hidden');
-          musicToggle.setAttribute('title', 'Sound Off');
+          setPlayingUI(false);
+          removeInteractionListeners(); // Keep muted if user explicitly turned it off
           showToast('Music muted');
         }
       } catch (err) {
