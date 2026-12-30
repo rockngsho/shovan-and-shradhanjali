@@ -16,8 +16,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tone.js for gentle ambient instrumental chime/pad (no external audio URLs) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -763,66 +761,36 @@
       showToast('Calendar invite downloaded');
     }
 
-    // ---------- Ambient Instrumental Toggle (Tone.js, muted by default) ----------
+    // ---------- Background Music Toggle (Local MP3) ----------
+    const bgAudio = new Audio('aaj_sajeya.mp3');
+    bgAudio.loop = true;
+    bgAudio.volume = 0.6; // 60% volume so it stays soft and pleasant
+    
     let isPlaying = false;
-    let ambientLoop = null;
-    let ambientSynth = null;
-
     const musicToggle = document.getElementById('musicToggle');
     const iconMuted = document.getElementById('iconMuted');
     const iconUnmuted = document.getElementById('iconUnmuted');
-
+    
     musicToggle.addEventListener('click', async () => {
       try {
-        if (typeof Tone === 'undefined') {
-          showToast('Audio unavailable in this browser');
-          return;
-        }
-
         if (!isPlaying) {
-          await Tone.start();
-
-          if (!ambientSynth) {
-            const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.65 }).toDestination();
-            ambientSynth = new Tone.PolySynth(Tone.Synth, {
-              oscillator: { type: 'sine' },
-              envelope: { attack: 1.4, decay: 0.8, sustain: 0.6, release: 2.8 },
-              volume: -20,
-            }).connect(reverb);
-
-            // Soft Indian-inspired pentatonic chords (Bhoopali-like warmth)
-            const chords = [
-              ['C4', 'E4', 'G4'],
-              ['D4', 'G4', 'A4'],
-              ['E4', 'G4', 'C5'],
-              ['A3', 'D4', 'E4'],
-            ];
-            let chordIndex = 0;
-
-            ambientLoop = new Tone.Loop((time) => {
-              ambientSynth.triggerAttackRelease(chords[chordIndex], '2n', time);
-              chordIndex = (chordIndex + 1) % chords.length;
-            }, '1m');
-          }
-
-          ambientLoop.start(0);
-          Tone.Transport.start();
+          await bgAudio.play();
           isPlaying = true;
           iconMuted.classList.add('hidden');
           iconUnmuted.classList.remove('hidden');
           musicToggle.setAttribute('title', 'Sound On');
-          showToast('Ambient music playing');
+          showToast('Music playing');
         } else {
-          Tone.Transport.pause();
+          bgAudio.pause();
           isPlaying = false;
           iconMuted.classList.remove('hidden');
           iconUnmuted.classList.add('hidden');
           musicToggle.setAttribute('title', 'Sound Off');
-          showToast('Ambient music muted');
+          showToast('Music muted');
         }
       } catch (err) {
-        console.error('Audio toggle error:', err);
-        showToast('Could not start audio');
+        console.error('Audio play error:', err);
+        showToast('Could not play audio');
       }
     });
   </script>
